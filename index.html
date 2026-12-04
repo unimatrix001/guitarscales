@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guitar Chord-Scale Studio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎸</span>
+      <div class="brand-text">
+        <h1>Guitar Chord-Scale Studio</h1>
+        <p class="tagline">Scales, chords &amp; chord-scale relationships on one neck</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" data-tab="scales" role="tab">Scales</button>
+      <button class="tab" data-tab="chords" role="tab">Chords</button>
+      <button class="tab" data-tab="chordscale" role="tab">Chord-Scale</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ SCALES ============ -->
+    <section id="tab-scales" class="tab-panel active" role="tabpanel">
+      <div class="toolbar">
+        <div class="field">
+          <label for="scale-root">Root</label>
+          <select id="scale-root"></select>
+        </div>
+        <div class="field grow">
+          <label for="scale-select">Scale</label>
+          <select id="scale-select"></select>
+        </div>
+        <div class="field">
+          <span class="field-label">Labels</span>
+          <div class="segmented" id="scale-display">
+            <button data-mode="interval" class="active">Intervals</button>
+            <button data-mode="note">Notes</button>
+            <button data-mode="both">Both</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="scale-frets">Frets</label>
+          <select id="scale-frets">
+            <option value="12">12</option>
+            <option value="15" selected>15</option>
+            <option value="17">17</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="field-label">Options</span>
+          <div class="toggle-group">
+            <button id="scale-ghost" class="btn toggle" aria-pressed="false">Other notes</button>
+            <button id="scale-flip" class="btn toggle" aria-pressed="false">Flip view</button>
+            <button id="scale-accidental" class="btn toggle" aria-pressed="false" title="Enharmonic spelling">♯ / ♭</button>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch root"></span>Root</span>
+        <span class="legend-item"><span class="swatch scale"></span>Scale tone</span>
+        <span class="legend-item"><span class="swatch ghost"></span>Other notes</span>
+      </div>
+      <div class="fretboard-wrap"><div id="scale-fretboard"></div></div>
+      <div class="scale-info" id="scale-info"></div>
+    </section>
+
+    <!-- ============ CHORDS ============ -->
+    <section id="tab-chords" class="tab-panel" role="tabpanel">
+      <div class="toolbar">
+        <div class="field">
+          <label for="chord-root-filter">Filter by root</label>
+          <select id="chord-root-filter"></select>
+        </div>
+        <p class="hint">Click a chord to see a larger diagram and the scales that fit it.</p>
+      </div>
+      <div class="chords-layout">
+        <div class="chord-grid" id="chord-grid"></div>
+        <aside class="chord-detail" id="chord-detail"></aside>
+      </div>
+    </section>
+
+    <!-- ============ CHORD-SCALE ============ -->
+    <section id="tab-chordscale" class="tab-panel" role="tabpanel">
+      <div class="toolbar">
+        <div class="field">
+          <label for="cs-root">Root</label>
+          <select id="cs-root"></select>
+        </div>
+        <div class="field grow">
+          <label for="cs-quality">Chord type</label>
+          <select id="cs-quality"></select>
+        </div>
+        <p class="hint">Pick a chord, then tap a scale to see it mapped over the chord tones.</p>
+      </div>
+      <div class="cs-layout">
+        <aside class="cs-sidebar">
+          <div class="panel" id="cs-chord-notes"></div>
+          <div class="panel" id="cs-scale-list"></div>
+        </aside>
+        <div class="cs-main">
+          <div class="fretboard-wrap"><div id="cs-fretboard"></div></div>
+          <div class="scale-info" id="cs-info"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">Runs locally in your browser — no internet or install needed.</footer>
+
+  <script src="js/theory.js"></script>
+  <script src="js/fretboard.js"></script>
+  <script src="js/chords.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+</body>
+</html>
